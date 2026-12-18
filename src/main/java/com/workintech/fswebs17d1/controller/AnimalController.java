@@ -4,12 +4,13 @@ import com.workintech.fswebs17d1.entity.Animal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @RestController
 public class AnimalController {
-    private Map<Integer, Animal> animals;
+    private Map<Integer, Animal> animals =new HashMap<>();
 
     @GetMapping("/workintech/animal")
     public List<Animal> getAllAnimals(){
@@ -22,10 +23,8 @@ public class AnimalController {
     }
 
     @PostMapping("/workintech/animal")
-    public void addAnimal(@RequestParam Integer id, @RequestParam String name){
-        Animal animal = new Animal(id, name);
-        animal.setId(id);
-        animal.setName(name);
+    public void addAnimal(@RequestBody Animal animal){
+        animals.put(animal.getId(), animal);
     }
 
     @PutMapping("/workintech/animal/{id}")

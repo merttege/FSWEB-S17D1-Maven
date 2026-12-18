@@ -1,5 +1,7 @@
 package com.workintech.fswebs17d1.entity;
 
+import java.util.Map;
+
 public class Animal {
     private Integer id;
     private String name;
